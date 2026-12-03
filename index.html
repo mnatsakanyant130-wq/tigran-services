@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tigran Services</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #eef2f7;
+  padding: 20px;
+}
+.container {
+  max-width: 450px;
+  margin: auto;
+  background: white;
+  padding: 24px;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px #0002;
+}
+h2 { color: #1e3a8a; }
+label {
+  display: block;
+  margin-top: 18px;
+  font-weight: bold;
+}
+input, select, textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin-top: 8px;
+  border: 1px solid #ccc;
+  border-radius: 9px;
+  font-size: 16px;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 22px;
+  background: #16a34a;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 17px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h2>Willkommen! 👋</h2>
+<p>Mein Name ist <b>Tigran Mnatsakanyan</b>.</p>
+<p>Ich freue mich auf Ihre Anfrage!</p>
+
+<form id="requestForm">
+
+<label>1. Welche Dienstleistung?</label>
+<select id="service" required>
+<option value="">Bitte auswählen</option>
+<option>Seniorenbetreuung</option>
+<option>Haushaltshilfe</option>
+<option>Kinderbetreuung</option>
+</select>
+
+<label>2. In welcher Stadt?</label>
+<select id="city" required>
+<option value="">Bitte auswählen</option>
+<option>Ludwigsburg</option>
+<option>Stuttgart</option>
+<option>Andere Stadt</option>
+</select>
+
+<label>3. Genaue Adresse</label>
+<input id="address" placeholder="Straße, Hausnummer, PLZ, Ort" required>
+
+<label>4. Ab wann?</label>
+<select id="start" required>
+<option value="">Bitte auswählen</option>
+<option>Ab sofort</option>
+<option>Ab nächster Woche</option>
+<option>Später</option>
+</select>
+
+<label>5. Arbeitszeiten</label>
+<select id="hours" required>
+<option value="">Bitte auswählen</option>
+<option>Montag bis Freitag, 14:00–20:00 Uhr</option>
+<option>Samstag und Sonntag, 09:00–20:00 Uhr</option>
+<option>Nach Vereinbarung</option>
+</select>
+
+<label>Weitere Informationen</label>
+<textarea id="message" rows="3"></textarea>
+
+<button type="submit">Anfrage per WhatsApp senden</button>
+</form>
+</div>
+
+<script>
+document.getElementById("requestForm")
+.addEventListener("submit", function(e) {
+e.preventDefault();
+
+const phone = "37496454908";
+
+const msg = `Hallo Tigran!
+Dienstleistung: ${document.getElementById("service").value}
+Stadt: ${document.getElementById("city").value}
+Adresse: ${document.getElementById("address").value}
+Beginn: ${document.getElementById("start").value}
+Arbeitszeiten: ${document.getElementById("hours").value}
+Weitere Informationen: ${document.getElementById("message").value}`;
+
+window.open(
+"https://wa.me/" + phone + "?text=" + encodeURIComponent(msg),
+"_blank"
+);
+});
+</script>
+</body>
+</html>
